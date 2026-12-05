@@ -1115,6 +1115,8 @@ footer::after {
     const secondsEl = document.getElementById("seconds");
     const countdownEl = document.getElementById("countdown");
 
+    let countdownTimer;
+
     function pad(number) {
       return String(number).padStart(2, "0");
     }
@@ -1126,11 +1128,11 @@ footer::after {
         countdownEl.innerHTML = `
           <div class="col-span-4 flex items-center justify-center w-full py-2">
             <span class="font-serif text-xl sm:text-2xl tracking-[.15em] text-forest animate-pulse uppercase">
-              WEDDING DAY
+              Happily Married
             </span>
           </div>
         `;
-        clearInterval(countdownTimer);
+        if (countdownTimer) clearInterval(countdownTimer);
         return;
       }
 
@@ -1141,7 +1143,9 @@ footer::after {
     }
 
     updateCountdown();
-    const countdownTimer = setInterval(updateCountdown, 1000);
+    if (weddingDate - Date.now() > 0) {
+      countdownTimer = setInterval(updateCountdown, 1000);
+    }
 
     // =========================================================
     // SUBTLE SCROLL REVEAL & BACK TO TOP OBSERVER (Optimized)
